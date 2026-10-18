@@ -1,0 +1,19 @@
+{
+  "name": "clipbridge",
+  "version": "0.1.0",
+  "description": "Copy on iPhone. Paste on Windows. Over your local network.",
+  "private": true,
+  "main": "dist/server.js",
+  "scripts": {
+    "dev": "tsc && node dist/server.js",
+    "build": "tsc",
+    "start": "node dist/server.js"
+  },
+  "dependencies": {
+    "fastify": "^5.12.7"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.5",
+    "typescript": "^7.0.2"
+  }
+}
