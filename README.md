@@ -37,6 +37,24 @@ npm start       # loads .env via Node's --env-file
 
 `npm run dev` builds and then starts the server the same way. The server listens on `0.0.0.0:38473` and logs each request (never the token).
 
+## Start automatically at sign-in
+
+Register a Task Scheduler task that starts the server hidden every time you sign in. No admin rights needed:
+
+```powershell
+npm run build
+powershell -NoProfile -ExecutionPolicy Bypass -File scripts\install-startup.ps1
+```
+
+- It runs at **sign-in**, not before it: the Windows clipboard belongs to your desktop session, so a service could not copy anything.
+- The task runs `scripts\run-clipbridge.cmd`, which restarts the server 5 seconds after it exits for any reason, such as a crash.
+- Output is discarded, because the request log contains clipboard text. To see logs, run the uninstall script below, then `npm start` by hand. Re-run the install when you're done.
+- After code changes, run `npm run build` and re-run the install script to restart the server on the new build.
+- The task pins the Node version that was active at install time. Re-run the install after switching Node versions with nvm.
+- To remove it: `powershell -NoProfile -ExecutionPolicy Bypass -File scripts\uninstall-startup.ps1`.
+
+Memory: about 60 MB working set idle in total, about 32 MB of it private (node about 44 MB, plus the hidden console host and the restart loop at about 8 MB each). A request briefly holds its body in memory (up to the 20 MB limit), and each image copy starts a short-lived PowerShell process.
+
 ## Verify
 
 `/health` needs no token. On the PC:
